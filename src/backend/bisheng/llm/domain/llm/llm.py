@@ -172,7 +172,11 @@ def _get_bedrock_params(params: dict, server_config: dict, model_config: dict) -
         params.pop(key, None)
 
     user_kwargs = _get_user_kwargs(model_config)
+    # Advanced config can list params the model rejects, e.g. {"exclude_params": ["temperature"]}
+    exclude_params = user_kwargs.pop('exclude_params', None) or []
     user_kwargs.update(params)
+    for key in exclude_params:
+        user_kwargs.pop(key, None)
     return user_kwargs
 
 
